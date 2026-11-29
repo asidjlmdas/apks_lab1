@@ -28,8 +28,8 @@
 сценарій (показати `diff`, запитати згоду, лише тоді замінити). Коміт
 `fix(agent): replace conflicting file only after explicit user consent`.
 
-**Підтвердження.** Повторний запуск показав `REPLACED README.md`, а далі лише `SKIP`
-(`logs`: `init_2b_conflict`, `init_2c_overwrite`).
+**Підтвердження.** Після виправлення `apply.sh --overwrite README.md` вивів `REPLACED README.md`,
+а повторний запуск усіх кроків дав лише `SKIP`.
 
 ### Помилка 2 - зламані лапки під час генерації prompt-файлів
 
