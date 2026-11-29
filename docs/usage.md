@@ -45,3 +45,52 @@ bash .github/agent-tools/check.sh
 ```
 
 Повторний запуск кожного з цих скриптів дає тільки `SKIP`.
+
+---
+
+# Запуск зібраного проєкту
+
+## Вимоги
+
+JDK 17+ і Maven 3.9+ (`java -version`, `mvn -v`).
+
+## Складання і тести
+
+```bash
+bash ci.sh      # Linux / macOS
+ci.bat          # Windows (cmd або PowerShell)
+```
+
+Скрипт виконує `mvn clean verify`, перевіряє, що створено `build/hello.jar`, запускає його й
+порівнює вивід із `Hello, World!`. Усе створене лежить у каталозі `build/` (він у `.gitignore`).
+
+## Запуск застосунку
+
+```bash
+java -jar build/hello.jar            # Hello, World!
+java -jar build/hello.jar Lviv       # Hello, Lviv!
+```
+
+## Лише тести
+
+```bash
+mvn -B -ntp test
+```
+
+Звіти surefire: `build/surefire-reports/`. Обов'язковий тест із завдання - `BasicAddition`
+у `ArithmeticTest`.
+
+## GitHub Actions
+
+Workflow `.github/workflows/ci.yml` запускається при push у `develop`, `master`, `main`,
+`feature/**` та при pull request у `develop`, `master`, `main`. Одна job із матрицею
+`ubuntu-latest`, `windows-latest`, `macos-latest` виконує `ci.sh` або `ci.bat` і зберігає
+`hello.jar` та звіти тестів як артефакти запуску.
+
+## Перевірка проєкту
+
+```bash
+bash .github/agent-tools/check.sh
+```
+
+Очікуваний результат: `[check] RESULT: PASS`.
